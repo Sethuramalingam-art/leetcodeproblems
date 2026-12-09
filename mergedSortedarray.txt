@@ -1,0 +1,19 @@
+var merge = function(nums1, m, nums2, n) {
+     nums1.length=m;
+
+     for (i=0;i<n;i++) {
+        nums1.push(nums2[i])
+     }
+
+    // Step 3: Sort nums1 because you want to use bubble sort style
+    // (But optimized: no swap flag needed)
+    for (let i=0;i<nums1.length;i++) {
+        for (let j=0;j<nums1.length-i;j++) {
+            if(nums1[j+1]<nums1[j]) {
+                var temp=nums1[j]
+                nums1[j]=nums1[j+1]
+                nums1[j+1]=temp
+            }
+        }
+    }
+    return nums1
